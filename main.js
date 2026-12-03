@@ -38,62 +38,6 @@ if (scrollArrow) {
   });
 }
 
-
-/* ================= PROJECT FILTERING ================= */
-
-const filterButtons = document.querySelectorAll(".filter-btn");
-const cards = document.querySelectorAll(".project-card");
-
-let activeTags = [];
-
-if (filterButtons.length && cards.length) {
-
-    filterButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            const tag = button.dataset.tag;
-
-            if (tag === "") {
-
-                activeTags = [];
-
-                filterButtons.forEach(btn => btn.classList.remove("active"));
-
-                button.classList.add("active");
-
-            } else {
-
-                document.querySelector('[data-tag=""]').classList.remove("active");
-
-                button.classList.toggle("active");
-
-                if (activeTags.includes(tag)) {
-                    activeTags = activeTags.filter(t => t !== tag);
-                } else {
-                    activeTags.push(tag);
-                }
-
-            }
-
-            cards.forEach(card => {
-
-                const tags = card.dataset.tags.split(" ");
-
-                const show =
-                    activeTags.length === 0 ||
-                    activeTags.some(tag => tags.includes(tag));
-
-                card.style.display = show ? "" : "none";
-
-            });
-
-        });
-
-    });
-
-}
-
 /* ================= PROJECT DROPDOWN ================= */
 
 const projectNav = document.querySelector(".nav-projects");

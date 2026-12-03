@@ -1368,3 +1368,88 @@ footer p {
     max-width: 1200px;
   }
 }
+
+/* ================= FINAL PALETTE ================= */
+:root {
+  --dark: #000000;
+  --light: #fafafa;
+  --white: #fafafa;
+  --medium: #fafafa;
+  --button-blue: #fafafa;
+  --bg: #fafafa;
+  --section: #fafafa;
+}
+
+html,
+body,
+header,
+footer,
+main,
+section,
+article,
+aside,
+nav,
+div,
+button,
+input,
+textarea,
+select,
+form,
+ul,
+li,
+dialog,
+.project-card,
+.project-info,
+.highlight-pill,
+.pill,
+.projects-dropdown,
+.slider-controls,
+.contact-status-popup {
+  background-color: #fafafa !important;
+}
+
+body,
+header,
+footer,
+main,
+section,
+article,
+aside,
+nav,
+div,
+span,
+button,
+input,
+textarea,
+select,
+a,
+label,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+small,
+strong,
+em {
+  color: #000000 !important;
+}
+
+*,
+*::before,
+*::after {
+  border-color: #fafafa !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+img,
+svg,
+video,
+canvas {
+  background: transparent !important;
+  filter: none;
+}
