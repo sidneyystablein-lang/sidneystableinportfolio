@@ -14,7 +14,10 @@
 
 html, body {
   margin: 0;
-  font-family: sans-serif;
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
   background: var(--bg);
   overflow-x: hidden;
 }
@@ -26,10 +29,11 @@ html, body {
 
 
 h1, h2, h3, h5, p {
-  font-family: "Gelasio", serif;
+  font-family: "Montserrat", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
 }
+
 
 h2 {
   text-align: center;
@@ -190,18 +194,6 @@ min-height: 100vh;
   height: auto;
   object-fit: contain;
   margin: 0 auto 2rem;
-}
-
-.highlight-pill {
-  display: inline;
-  background: rgba(33, 109, 185, 0.799);
-  color: var(--white);
-  border: 1px solid var(--dark);
-  padding: 0.1em 0.45em;
-  border-radius: 999px;
-
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 .scroll-arrow {
@@ -1400,7 +1392,6 @@ li,
 dialog,
 .project-card,
 .project-info,
-.highlight-pill,
 .pill,
 .projects-dropdown,
 .slider-controls,
@@ -1452,4 +1443,23 @@ video,
 canvas {
   background: transparent !important;
   filter: none;
+}
+
+/* ================= WHITE SURFACES ================= */
+.site-header,
+.header-nav,
+footer,
+.light-blue-bg,
+.projects-grid .project-card,
+.info-card {
+  background-color: #ffffff !important;
+}
+
+.header-nav {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+}
+
+.projects-grid .project-card,
+.info-card {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
 }
