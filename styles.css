@@ -1682,6 +1682,38 @@ footer,
   outline-offset: 4px;
 }
 
+/* ================= PROJECT OVERVIEW CARD ================= */
+
+.project-page .project-hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - clamp(2rem, 12vw, 10rem)));
+  margin: -5rem auto 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 0.75rem;
+  background: #fff !important;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18) !important;
+}
+
+.project-page .project-hero-meta {
+  flex-basis: 38%;
+  padding: 0;
+}
+
+.project-page .project-hero-title {
+  font-size: clamp(1.8rem, 2.6vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.project-page .project-hero-description {
+  padding: 0;
+}
+
+.index-page .site-header {
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.14) !important;
+}
+
 /* ================= PROJECT OVERVIEW DETAILS ================= */
 
 .project-hero-meta {
@@ -1753,7 +1785,12 @@ footer,
 .project-page .text-side > .section-eyebrow + h2,
 .project-page .project-text > .section-eyebrow + h2 {
   margin-top: 0;
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-size: clamp(1.3rem, 2vw, 1.5rem);
+}
+
+.project-page h2:not(.project-hero-title) {
+  font-size: clamp(1.3rem, 2vw, 1.5rem);
+  line-height: 1.35;
 }
 
 .project-page .project-related-grid > .section-eyebrow {
@@ -1820,19 +1857,28 @@ footer,
     gap: 0;
   }
 
-  .project-hero-meta {
-    flex-basis: auto;
-    padding-bottom: 0;
+  .project-page .project-hero-content {
+    width: calc(100% - 2rem);
+    margin-top: -3rem;
+    padding: 1.5rem;
   }
 
-  .project-hero-description {
-    padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 2rem;
+  .project-page .project-hero-meta {
+    flex-basis: auto;
+  }
+
+  .project-page .project-hero-title {
+    font-size: 1.8rem;
+  }
+
+  .project-page .project-hero-description {
+    padding-top: 1.25rem;
   }
 
   .project-page .section-inner > .section-eyebrow + h2,
   .project-page .text-side > .section-eyebrow + h2,
   .project-page .project-text > .section-eyebrow + h2 {
-    font-size: 1.55rem;
+    font-size: 1.4rem;
   }
 }
 
