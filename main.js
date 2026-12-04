@@ -60,6 +60,52 @@ if (projectCards.length && window.IntersectionObserver) {
   projectCards.forEach((card) => projectCardObserver.observe(card));
 }
 
+/* ================= PROJECT SECTION PROGRESS ================= */
+
+document.querySelectorAll(".project-page .project-section-nav").forEach((nav) => {
+  const sections = Array.from(nav.querySelectorAll('a[href^="#"]'))
+    .map((link) => ({
+      link,
+      section: document.getElementById(link.getAttribute("href").slice(1))
+    }))
+    .filter((item) => item.section);
+
+  if (!sections.length) {
+    return;
+  }
+
+  const updateSectionProgress = () => {
+    const activationPoint = Math.max(
+      nav.getBoundingClientRect().bottom + 24,
+      window.innerHeight * 0.3
+    );
+    let activeIndex = 0;
+
+    sections.forEach(({ section }, index) => {
+      if (section.getBoundingClientRect().top <= activationPoint) {
+        activeIndex = index;
+      }
+    });
+
+    sections.forEach(({ link }, index) => {
+      if (index === activeIndex) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    const progress = sections.length > 1
+      ? activeIndex / (sections.length - 1)
+      : 1;
+    nav.style.setProperty("--project-nav-progress", progress);
+  };
+
+  updateSectionProgress();
+  window.addEventListener("scroll", updateSectionProgress, { passive: true });
+  window.addEventListener("resize", updateSectionProgress);
+});
+
 /* ================= PROJECT DROPDOWN ================= */
 
 const projectNav = document.querySelector(".nav-projects");
