@@ -1682,7 +1682,7 @@ footer,
   left: 0;
   width: var(--project-nav-underline-width, 0px);
   height: 2px;
-  background: #216db9;
+  background: #000;
   content: "";
   pointer-events: none;
   transform: translate(
@@ -1690,8 +1690,8 @@ footer,
     var(--project-nav-underline-y, 0px)
   );
   transition:
-    transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    width 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform 500ms cubic-bezier(0.34, 1.05, 0.64, 1),
+    width 300ms ease-out;
 }
 
 .project-page .project-section-nav a {
@@ -1704,8 +1704,8 @@ footer,
 
 .project-page .project-section-nav a:hover,
 .project-page .project-section-nav a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .project-page .project-section-nav a[aria-current="location"] {
@@ -1713,7 +1713,7 @@ footer,
 }
 
 .project-page .project-section-nav a:focus-visible {
-  outline: 2px solid #216db9;
+  outline: 2px solid #000;
   outline-offset: 4px;
 }
 
