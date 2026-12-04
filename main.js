@@ -60,7 +60,7 @@ if (projectCards.length && window.IntersectionObserver) {
   projectCards.forEach((card) => projectCardObserver.observe(card));
 }
 
-/* ================= PROJECT SECTION PROGRESS ================= */
+/* ================= PROJECT SECTION UNDERLINE ================= */
 
 document.querySelectorAll(".project-page .project-section-nav").forEach((nav) => {
   const sections = Array.from(nav.querySelectorAll('a[href^="#"]'))
@@ -74,7 +74,7 @@ document.querySelectorAll(".project-page .project-section-nav").forEach((nav) =>
     return;
   }
 
-  const updateSectionProgress = () => {
+  const updateActiveSection = () => {
     const activationPoint = Math.max(
       nav.getBoundingClientRect().bottom + 24,
       window.innerHeight * 0.3
@@ -95,15 +95,21 @@ document.querySelectorAll(".project-page .project-section-nav").forEach((nav) =>
       }
     });
 
-    const progress = sections.length > 1
-      ? activeIndex / (sections.length - 1)
-      : 1;
-    nav.style.setProperty("--project-nav-progress", progress);
+    const activeLink = sections[activeIndex].link;
+    nav.style.setProperty("--project-nav-underline-x", `${activeLink.offsetLeft}px`);
+    nav.style.setProperty(
+      "--project-nav-underline-y",
+      `${activeLink.offsetTop + activeLink.offsetHeight + 1}px`
+    );
+    nav.style.setProperty("--project-nav-underline-width", `${activeLink.offsetWidth}px`);
   };
 
-  updateSectionProgress();
-  window.addEventListener("scroll", updateSectionProgress, { passive: true });
-  window.addEventListener("resize", updateSectionProgress);
+  updateActiveSection();
+  window.addEventListener("scroll", updateActiveSection, { passive: true });
+  window.addEventListener("resize", updateActiveSection);
+  if (document.fonts) {
+    document.fonts.ready.then(updateActiveSection);
+  }
 });
 
 /* ================= PROJECT DROPDOWN ================= */
@@ -112,14 +118,22 @@ const projectNav = document.querySelector(".nav-projects");
 const projectToggle = document.querySelector(".projects-toggle");
 
 if (projectNav && projectToggle) {
+  const projectToggleIcon = projectToggle.querySelector("i");
+  const setProjectNavOpen = (isOpen) => {
+    projectNav.classList.toggle("open", isOpen);
+    projectToggle.setAttribute("aria-expanded", String(isOpen));
+    projectToggleIcon?.classList.toggle("fa-angle-up", isOpen);
+    projectToggleIcon?.classList.toggle("fa-angle-down", !isOpen);
+  };
+
   projectToggle.addEventListener("click", (e) => {
     e.stopPropagation();
-    projectNav.classList.toggle("open");
+    setProjectNavOpen(!projectNav.classList.contains("open"));
   });
 
   document.addEventListener("click", (e) => {
     if (!projectNav.contains(e.target)) {
-      projectNav.classList.remove("open");
+      setProjectNavOpen(false);
     }
   });
 }

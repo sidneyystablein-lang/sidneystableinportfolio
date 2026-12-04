@@ -136,6 +136,9 @@ h2 {
 }
 
 .projects-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   background: none;
   border: none;
   padding: 0;
@@ -1675,15 +1678,20 @@ footer,
 
 .project-page .project-section-nav::after {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  top: 0;
   left: 0;
-  height: 3px;
+  width: var(--project-nav-underline-width, 0px);
+  height: 2px;
   background: #216db9;
   content: "";
-  transform: scaleX(var(--project-nav-progress, 0));
-  transform-origin: left center;
-  transition: transform 0.25s ease;
+  pointer-events: none;
+  transform: translate(
+    var(--project-nav-underline-x, 0px),
+    var(--project-nav-underline-y, 0px)
+  );
+  transition:
+    transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .project-page .project-section-nav a {
@@ -1695,10 +1703,13 @@ footer,
 }
 
 .project-page .project-section-nav a:hover,
-.project-page .project-section-nav a:focus-visible,
-.project-page .project-section-nav a[aria-current="location"] {
+.project-page .project-section-nav a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.25rem;
+}
+
+.project-page .project-section-nav a[aria-current="location"] {
+  font-weight: 700;
 }
 
 .project-page .project-section-nav a:focus-visible {
@@ -1921,6 +1932,10 @@ footer,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .project-page .project-section-nav::after {
+    transition: none;
+  }
+
   .projects-grid.has-scroll-reveal .project-card {
     opacity: 1;
     transform: none;
