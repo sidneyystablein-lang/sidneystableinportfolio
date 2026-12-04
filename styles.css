@@ -181,6 +181,13 @@ h2 {
 
 .intro-section {
 min-height: 100vh;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+
+  background-image: url("assets/images/white-to-grey-gradient.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 
   display: flex;
   flex-direction: column;
@@ -207,6 +214,10 @@ min-height: 100vh;
 }
 
 .intro-text-block h1 {
+  font-family: "Bodoni Moda", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
   font-size: clamp(2.3rem, 5vw, 4.2rem);
   line-height: 1.08;
 
@@ -633,6 +644,7 @@ min-height: 100vh;
   margin: 0 auto;
   padding-left: clamp(1rem, 4vw, 6vw);
   padding-right: clamp(1rem, 4vw, 6vw);
+  background-color: #fff !important;
 }
 
 .section-inner p {
@@ -1268,7 +1280,7 @@ min-height: 100vh;
 }
 
 /* ================= Section Background ================= */
-.light-blue-bg {
+.bright-white-bg {
   background: var(--section);
 
   margin-left: calc(-1 * clamp(1rem, 4vw, 6vw));
@@ -1307,6 +1319,7 @@ footer {
   background: var(--medium, #e31616);
   text-align: center;
   padding: 1.5rem 0;
+  box-shadow: 0 -5px 16px rgba(15, 23, 42, 0.14) !important;
 }
 
 footer p {
@@ -1376,8 +1389,8 @@ footer p {
     padding: 1.5rem 1.5rem 1.2rem;
   }
 
-  /* Light blue background sections */
-  .light-blue-bg {
+  /* Bright white background sections */
+  .bright-white-bg {
     margin-left: calc(-1 * clamp(1rem, 2vw, 3rem));
     margin-right: calc(-1 * clamp(1rem, 2vw, 3rem));
     padding-left: clamp(1rem, 2vw, 3rem);
@@ -1499,7 +1512,7 @@ canvas {
 .site-header,
 .header-nav,
 footer,
-.light-blue-bg,
+.bright-white-bg,
 .projects-grid .project-card,
 .info-card {
   background-color: #ffffff !important;
@@ -1514,6 +1527,11 @@ footer,
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
 }
 
+.info-card-icon,
+.info-card-text {
+  background-color: #fff !important;
+}
+
 /* ================= PROJECT FIVE ================= */
 
 .project-five-page .project-story {
@@ -1523,10 +1541,11 @@ footer,
 
 .project-five-page .story-tabs {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: clamp(1rem, 4vw, 3rem);
   border-bottom: 1px solid #c8d3df;
-  overflow-x: auto;
+  overflow-x: hidden;
 }
 
 .project-five-page .story-tab {
@@ -1738,6 +1757,7 @@ footer,
 .project-page .project-hero-meta {
   flex-basis: 38%;
   padding: 0;
+  background-color: #fff !important;
 }
 
 .project-page .project-hero-title {
@@ -1758,6 +1778,7 @@ footer,
 .project-hero-meta {
   flex: 0 0 min(38%, 27rem);
   padding: 2rem clamp(1.25rem, 4vw, 3rem);
+  background-color: #fff !important;
 }
 
 .project-hero-title {
