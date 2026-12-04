@@ -1513,38 +1513,6 @@ footer,
 
 /* ================= PROJECT FIVE ================= */
 
-.project-five-page .project-section-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  min-height: 3rem;
-  padding: 0.5rem clamp(1.25rem, 5vw, 5rem);
-  border-top: 1px solid #111 !important;
-}
-
-.project-five-page .project-section-nav a {
-  color: var(--dark);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.project-five-page .project-section-nav a:hover,
-.project-five-page .project-section-nav a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
-}
-
-.project-five-page main [id] {
-  scroll-margin-top: 9rem;
-}
-
-.project-five-page main {
-  padding-top: 7.5rem;
-}
-
 .project-five-page .project-story {
   padding: 3rem 0;
   background: #fff;
@@ -1603,31 +1571,6 @@ footer,
   text-transform: uppercase;
 }
 
-.project-five-page .section-eyebrow {
-  margin: 0 auto 0.35rem;
-  color: #536174;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.project-five-page .section-inner > .section-eyebrow + h2,
-.project-five-page .text-side > .section-eyebrow + h2 {
-  margin-top: 0;
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
-}
-
-.project-five-page .text-side > .section-eyebrow {
-  margin-left: 2rem;
-  text-align: center;
-}
-
-.project-five-page .image-section > .section-inner > .section-eyebrow {
-  margin-top: 1rem;
-}
-
 .project-five-page .story-copy h2 {
   margin: 0 0 1rem;
   padding: 0;
@@ -1670,16 +1613,6 @@ footer,
     font-size: 0.875rem;
   }
 
-  .project-five-page .project-section-nav {
-    gap: 0.75rem 1.25rem;
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
-
-  .project-five-page .project-section-nav a {
-    font-size: 0.8rem;
-  }
-
   .project-five-page .story-tabs {
     gap: clamp(1rem, 6vw, 2rem);
   }
@@ -1704,12 +1637,215 @@ footer,
     justify-content: space-between;
   }
 
-  .project-five-page main {
-    padding-top: 8.5rem;
+}
+
+/* ================= SHARED PROJECT PAGE NAVIGATION ================= */
+
+.project-page main {
+  padding-top: 7.5rem;
+}
+
+.project-page main [id] {
+  scroll-margin-top: 9rem;
+}
+
+.project-page .project-section-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(1rem, 3vw, 2.5rem);
+  min-height: 3rem;
+  padding: 0.5rem clamp(1.25rem, 5vw, 5rem);
+  border-top: 1px solid #d5dbe3 !important;
+  background: #fff !important;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12) !important;
+}
+
+.project-page .project-section-nav a {
+  color: var(--dark) !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.project-page .project-section-nav a:hover,
+.project-page .project-section-nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.project-page .project-section-nav a:focus-visible {
+  outline: 2px solid #216db9;
+  outline-offset: 4px;
+}
+
+/* ================= PROJECT OVERVIEW DETAILS ================= */
+
+.project-hero-meta {
+  flex: 0 0 min(38%, 27rem);
+  padding: 2rem clamp(1.25rem, 4vw, 3rem);
+}
+
+.project-hero-title {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.project-overview-details {
+  width: 100%;
+  margin: 0;
+  border-top: 1px solid #cbd4df !important;
+}
+
+.project-overview-details > div {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #cbd4df !important;
+}
+
+.project-overview-details dt {
+  color: #536174 !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-overview-details dd {
+  margin: 0;
+  color: #172033 !important;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.project-website-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #216db9 !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.project-tools-title {
+  grid-column: 1 / -1;
+}
+
+/* ================= SHARED SECTION EYEBROWS ================= */
+
+.project-page .section-eyebrow {
+  margin: 0 auto 0.45rem;
+  color: #536174 !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.project-page .section-inner > .section-eyebrow + h2,
+.project-page .text-side > .section-eyebrow + h2,
+.project-page .project-text > .section-eyebrow + h2 {
+  margin-top: 0;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.project-page .project-related-grid > .section-eyebrow {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+}
+
+.project-page .project-related-grid > .project-tools-title {
+  margin-top: 0;
+}
+
+.projects-title.story-eyebrow {
+  margin: 0;
+  color: #536174 !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+/* ================= INDEX PROJECT REVEALS ================= */
+
+.projects-grid.has-scroll-reveal .project-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.25s ease;
+}
+
+.projects-grid.has-scroll-reveal .project-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.projects-grid.has-scroll-reveal .project-card.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+@media (max-width: 700px) {
+  .project-page main {
+    padding-top: 7.5rem;
   }
 
-  .project-five-page .section-inner > .section-eyebrow + h2,
-  .project-five-page .text-side > .section-eyebrow + h2 {
+  .project-page .project-section-nav {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding: 0.6rem 1rem;
+    scrollbar-width: none;
+  }
+
+  .project-page .project-section-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-page .project-section-nav a {
+    font-size: 0.8rem;
+  }
+
+  .project-hero-content {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .project-hero-meta {
+    flex-basis: auto;
+    padding-bottom: 0;
+  }
+
+  .project-hero-description {
+    padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 2rem;
+  }
+
+  .project-page .section-inner > .section-eyebrow + h2,
+  .project-page .text-side > .section-eyebrow + h2,
+  .project-page .project-text > .section-eyebrow + h2 {
     font-size: 1.55rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .project-page main {
+    padding-top: 8.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-grid.has-scroll-reveal .project-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

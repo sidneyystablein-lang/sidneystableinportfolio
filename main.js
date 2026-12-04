@@ -38,6 +38,28 @@ if (scrollArrow) {
   });
 }
 
+/* ================= INDEX PROJECT REVEALS ================= */
+
+const projectCards = document.querySelectorAll(
+  ".index-page .projects-grid .project-card"
+);
+
+if (projectCards.length && window.IntersectionObserver) {
+  const projectGrid = projectCards[0].closest(".projects-grid");
+  projectGrid.classList.add("has-scroll-reveal");
+
+  const projectCardObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  projectCards.forEach((card) => projectCardObserver.observe(card));
+}
+
 /* ================= PROJECT DROPDOWN ================= */
 
 const projectNav = document.querySelector(".nav-projects");

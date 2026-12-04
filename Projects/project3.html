@@ -34,37 +34,47 @@
     </div>
 
   </nav>
+  <nav class="project-section-nav" aria-label="Project sections">
+    <a href="#overview">Overview</a>
+    <a href="#insight">Insight</a>
+    <a href="#design">Design</a>
+    <a href="#development">Development</a>
+    <a href="#tools">Tools &amp; Skills</a>
+  </nav>
 </header>
 <div class="page-wrapper">
 <main class="project-page">
 
   <!-- HERO -->
-  <section class="project-hero">
+  <section class="project-hero" id="overview">
     <img src="../assets/images/client-hero-banner.png" alt="Project hero image">
 
     <div class="project-hero-content light-blue-bg">
       <div class="project-hero-meta">
         <h1 class="project-hero-title">Client Portfolio</h1>
 
-        <div class="pill-row">
-          <div class="pill">
-             Social Media
+        <dl class="project-overview-details">
+          <div>
+            <dt>Role</dt>
+            <dd>UX/UI designer and web developer</dd>
           </div>
-          <div class="pill">
-             Web Design
+          <div>
+            <dt>Project</dt>
+            <dd>Client portfolio for a communications strategist</dd>
           </div>
-          <div class="pill">
-            Graphic Design
+          <div>
+            <dt>Goal</dt>
+            <dd>Showcase career achievements through a personal, polished web experience</dd>
           </div>
-          <a 
+        </dl>
+          <a
             href="https://camilameraz.github.io/CamilaMerazPortfolio/" 
             target="_blank" 
             rel="noopener noreferrer"
-            class="pill website-pill"
+            class="project-website-link"
           >
             View Website
           </a>
-        </div>
       </div>
 
       <div class="project-hero-description">
@@ -75,9 +85,9 @@
   </section>
 
 <!--Single Image-->
-<section class="image-section">
+<section class="image-section" id="insight">
   <div class="section-inner">
-    <h1>Insight</h1>
+    <p class="story-eyebrow section-eyebrow">Insight</p>
     <h2>Design concepts & challenges</h2>
             <p>Since this portfolio is displaying text instead of visual work the main challenge was creating a portfolio that would appeal to a creative audience while still showcasing her communication and strategy expertise. To achieve this, I focused on the following design principles:</p>
           <dl class="project-details">
@@ -101,12 +111,12 @@
 </section>
 
   <!-- IMAGE + TEXT -->
-  <h1>The Design</h1>
-  <section class="project-split">
+  <section class="project-split" id="design">
     <div class="section-inner project-split-grid">
       <img src="../assets/images/camilas-portfolio-figma (1).png" alt="Portfolio wireframe" class="no-crop">
 
       <div class="project-text">
+        <p class="story-eyebrow section-eyebrow">The Design</p>
         <h2>Structure & Key Sections</h2>
             <dl class="project-details">
     <div>
@@ -139,9 +149,10 @@
   </section>
 
   <!-- CODE IMAGE + TEXT -->
-  <section class="project-triple-split">
+  <section class="project-triple-split" id="development">
     <div class="split-row">
       <div class="project-text">
+        <p class="story-eyebrow section-eyebrow">Development</p>
         <h2>Design & Dev Considerations</h2>
         <p>
           Responsive Design: I used media query's to adjust the layout to different screen sizes, providing a seamless user experience across devices.
@@ -168,9 +179,10 @@
   </section>
 
 <!-- THREE CARDS -->
-   <h2>Tools & Skills</h2>
-  <section class="project-related">
+  <section class="project-related" id="tools">
     <div class="section-inner project-related-grid">
+    <p class="story-eyebrow section-eyebrow">Toolkit</p>
+    <h2 class="project-tools-title">Tools &amp; Skills</h2>
     <article class="info-card">
       <div class="info-card-icon"><i class="fa-brands fa-figma"></i></div>
       <div class="info-card-text">
