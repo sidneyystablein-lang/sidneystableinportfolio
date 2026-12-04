@@ -3,7 +3,6 @@
   --light: #EBF5FF;
   --white: #f9fcff;
   --medium: #D4EAFF;
-  --button-blue: #216DB9;
   --bg: #e4eff9;
   --section: #EBF5FF;
 }
@@ -644,7 +643,6 @@ min-height: 100vh;
   margin: 0 auto;
   padding-left: clamp(1rem, 4vw, 6vw);
   padding-right: clamp(1rem, 4vw, 6vw);
-  background-color: #fff !important;
 }
 
 .section-inner p {
@@ -1444,14 +1442,11 @@ section,
 article,
 aside,
 nav,
-div,
 button,
 input,
 textarea,
 select,
 form,
-ul,
-li,
 dialog,
 .project-card,
 .project-info,
@@ -1528,8 +1523,17 @@ footer,
 }
 
 .info-card-icon,
-.info-card-text {
+.info-card-text,
+.info-card-text ul {
   background-color: #fff !important;
+}
+
+.intro-text-block {
+  background-color: transparent !important;
+}
+
+.project-page .section-inner.project-related-grid {
+  background-color: #fafafa !important;
 }
 
 /* ================= PROJECT FIVE ================= */
@@ -1542,10 +1546,12 @@ footer,
 .project-five-page .story-tabs {
   display: flex;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
   justify-content: center;
   gap: clamp(1rem, 4vw, 3rem);
   border-bottom: 1px solid #c8d3df;
-  overflow-x: hidden;
+  overflow: clip;
 }
 
 .project-five-page .story-tab {
