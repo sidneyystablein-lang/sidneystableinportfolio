@@ -266,7 +266,7 @@ min-height: 100vh;
   border: none;
   font-size: 2rem;
   cursor: pointer;
-  color: var(--button-blue);
+  background-color: none;
 }
 
 .scroll-arrow:hover {
