@@ -90,11 +90,7 @@ document.querySelectorAll(".project-page .project-section-nav").forEach((nav) =>
   };
 
   updateActiveSection();
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest('a[href^="#"]')) {
-      nav.classList.add("is-interactive");
-    }
-  });
+  nav.classList.add("is-ready");
   window.addEventListener("scroll", updateActiveSection, { passive: true });
   window.addEventListener("resize", updateActiveSection);
   if (document.fonts) {
