@@ -3,22 +3,7 @@
 const header = document.querySelector(".site-header");
 
 if (header) {
-
-  const isIndexPage = document.body.classList.contains("index-page");
   const isProjectPage = document.body.classList.contains("project-page");
-
-  // INDEX PAGE: fade in on scroll
-  if (isIndexPage) {
-
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 80) {
-        header.classList.add("visible");
-      } else {
-        header.classList.remove("visible");
-      }
-    });
-
-  }
 
   // PROJECT PAGES: always visible
   if (isProjectPage) {
@@ -105,6 +90,11 @@ document.querySelectorAll(".project-page .project-section-nav").forEach((nav) =>
   };
 
   updateActiveSection();
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest('a[href^="#"]')) {
+      nav.classList.add("is-interactive");
+    }
+  });
   window.addEventListener("scroll", updateActiveSection, { passive: true });
   window.addEventListener("resize", updateActiveSection);
   if (document.fonts) {
@@ -204,7 +194,20 @@ slideshows.forEach((slideshow) => {
 document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
   const tabs = Array.from(tabList.querySelectorAll("[role='tab']"));
 
+  function updateTabUnderline() {
+    const activeTab = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
+    if (!activeTab) return;
+
+    tabList.style.setProperty("--story-tab-underline-x", `${activeTab.offsetLeft}px`);
+    tabList.style.setProperty(
+      "--story-tab-underline-y",
+      `${activeTab.offsetTop + activeTab.offsetHeight}px`
+    );
+    tabList.style.setProperty("--story-tab-underline-width", `${activeTab.offsetWidth}px`);
+  }
+
   function activateTab(tab, moveFocus = false) {
+    tabList.classList.add("is-interactive");
     tabs.forEach((item) => {
       const selected = item === tab;
       item.setAttribute("aria-selected", String(selected));
@@ -214,7 +217,14 @@ document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
       if (panel) panel.hidden = !selected;
     });
 
+    updateTabUnderline();
     if (moveFocus) tab.focus();
+  }
+
+  updateTabUnderline();
+  window.addEventListener("resize", updateTabUnderline);
+  if (document.fonts) {
+    document.fonts.ready.then(updateTabUnderline);
   }
 
   tabs.forEach((tab, index) => {
