@@ -184,7 +184,7 @@ min-height: 100vh;
   width: 100vw;
   margin-left: calc(50% - 50vw);
 
-  background-image: url("assets/images/white-to-grey-gradient.jpg");
+  background-image: url("assets/images/white-to-grey-gradient.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
