@@ -861,6 +861,20 @@ min-height: 100vh;
   border-radius: 6px;
 }
 
+.project-five-page .grid-1x3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-five-page .grid-1x3 > video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
 .grid-responsive {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
