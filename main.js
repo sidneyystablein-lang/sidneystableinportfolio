@@ -192,25 +192,23 @@ document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
 
   if (!tabs.length) return;
 
-  function updateTabUnderline() {
-    const activeTab = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
-    if (!activeTab) return;
+  function updateTabUnderline(
+    tab = tabs.find((item) => item.getAttribute("aria-selected") === "true")
+  ) {
+    if (!tab) return;
 
-    const tabListRect = tabList.getBoundingClientRect();
-    const activeTabRect = activeTab.getBoundingClientRect();
     tabList.style.setProperty(
       "--story-tab-underline-x",
-      `${activeTabRect.left - tabListRect.left}px`
+      `${tab.offsetLeft}px`
     );
     tabList.style.setProperty(
       "--story-tab-underline-y",
-      `${activeTabRect.bottom - tabListRect.top}px`
+      `${tab.offsetTop + tab.offsetHeight + 1}px`
     );
-    tabList.style.setProperty("--story-tab-underline-width", `${activeTabRect.width}px`);
+    tabList.style.setProperty("--story-tab-underline-width", `${tab.offsetWidth}px`);
   }
 
   function activateTab(tab, moveFocus = false) {
-    tabList.classList.add("is-interactive");
     tabs.forEach((item) => {
       const selected = item === tab;
       item.setAttribute("aria-selected", String(selected));
@@ -225,12 +223,15 @@ document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
   }
 
   activateTab(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]);
+  tabList.classList.add("is-ready");
   window.addEventListener("resize", updateTabUnderline);
   if (document.fonts) {
     document.fonts.ready.then(updateTabUnderline);
   }
 
   tabs.forEach((tab, index) => {
+    tab.addEventListener("pointerenter", () => updateTabUnderline(tab));
+    tab.addEventListener("focus", () => updateTabUnderline(tab));
     tab.addEventListener("click", () => activateTab(tab));
     tab.addEventListener("keydown", (event) => {
       let nextIndex;
@@ -244,6 +245,11 @@ document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
       event.preventDefault();
       activateTab(tabs[nextIndex], true);
     });
+  });
+
+  tabList.addEventListener("pointerleave", updateTabUnderline);
+  tabList.addEventListener("focusout", (event) => {
+    if (!tabList.contains(event.relatedTarget)) updateTabUnderline();
   });
 });
 

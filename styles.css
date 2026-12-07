@@ -1570,6 +1570,7 @@ footer,
   max-width: 100%;
   justify-content: center;
   gap: clamp(1rem, 4vw, 3rem);
+  padding-bottom: 3px;
   overflow: clip;
 }
 
@@ -1588,7 +1589,7 @@ footer,
   );
 }
 
-.project-page .story-tabs.is-interactive::after {
+.project-page .story-tabs.is-ready::after {
   transition:
     transform 500ms cubic-bezier(0.34, 1.05, 0.64, 1),
     width 300ms ease-out;
@@ -1609,13 +1610,13 @@ footer,
 .project-page .story-tab:hover,
 .project-page .story-tab:focus-visible,
 .project-page .story-tab[aria-selected="true"] {
-  color: var(--dark);
+  color: var(--dark) !important;
   font-weight: 700;
 }
 
 .project-page .story-tab:focus-visible {
-  outline: 2px solid var(--button-blue);
-  outline-offset: 3px;
+  outline: 2px solid #000;
+  outline-offset: 4px;
 }
 
 .project-five-page .story-panel {
