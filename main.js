@@ -190,16 +190,23 @@ slideshows.forEach((slideshow) => {
 document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
   const tabs = Array.from(tabList.querySelectorAll("[role='tab']"));
 
+  if (!tabs.length) return;
+
   function updateTabUnderline() {
     const activeTab = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
     if (!activeTab) return;
 
-    tabList.style.setProperty("--story-tab-underline-x", `${activeTab.offsetLeft}px`);
+    const tabListRect = tabList.getBoundingClientRect();
+    const activeTabRect = activeTab.getBoundingClientRect();
+    tabList.style.setProperty(
+      "--story-tab-underline-x",
+      `${activeTabRect.left - tabListRect.left}px`
+    );
     tabList.style.setProperty(
       "--story-tab-underline-y",
-      `${activeTab.offsetTop + activeTab.offsetHeight}px`
+      `${activeTabRect.bottom - tabListRect.top}px`
     );
-    tabList.style.setProperty("--story-tab-underline-width", `${activeTab.offsetWidth}px`);
+    tabList.style.setProperty("--story-tab-underline-width", `${activeTabRect.width}px`);
   }
 
   function activateTab(tab, moveFocus = false) {
@@ -217,7 +224,7 @@ document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
     if (moveFocus) tab.focus();
   }
 
-  updateTabUnderline();
+  activateTab(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]);
   window.addEventListener("resize", updateTabUnderline);
   if (document.fonts) {
     document.fonts.ready.then(updateTabUnderline);
