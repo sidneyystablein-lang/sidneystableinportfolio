@@ -197,18 +197,24 @@ document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
   ) {
     if (!tab) return;
 
+    const paddingBottom = Number.parseFloat(
+      window.getComputedStyle(tab).paddingBottom
+    );
     tabList.style.setProperty(
       "--story-tab-underline-x",
       `${tab.offsetLeft}px`
     );
     tabList.style.setProperty(
       "--story-tab-underline-y",
-      `${tab.offsetTop + tab.offsetHeight + 1}px`
+      `${tab.offsetTop + tab.offsetHeight - paddingBottom + 1}px`
     );
     tabList.style.setProperty("--story-tab-underline-width", `${tab.offsetWidth}px`);
   }
 
   function activateTab(tab, moveFocus = false) {
+    const activeTab = tabs.find((item) => item.getAttribute("aria-selected") === "true");
+    if (activeTab && activeTab !== tab) tabList.classList.add("is-ready");
+
     tabs.forEach((item) => {
       const selected = item === tab;
       item.setAttribute("aria-selected", String(selected));
@@ -223,17 +229,12 @@ document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
   }
 
   activateTab(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]);
-  window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(() => tabList.classList.add("is-ready"));
-  });
   window.addEventListener("resize", updateTabUnderline);
   if (document.fonts) {
     document.fonts.ready.then(updateTabUnderline);
   }
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener("pointerenter", () => updateTabUnderline(tab));
-    tab.addEventListener("focus", () => updateTabUnderline(tab));
     tab.addEventListener("click", () => activateTab(tab));
     tab.addEventListener("keydown", (event) => {
       let nextIndex;
@@ -247,11 +248,6 @@ document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
       event.preventDefault();
       activateTab(tabs[nextIndex], true);
     });
-  });
-
-  tabList.addEventListener("pointerleave", updateTabUnderline);
-  tabList.addEventListener("focusout", (event) => {
-    if (!tabList.contains(event.relatedTarget)) updateTabUnderline();
   });
 });
 
