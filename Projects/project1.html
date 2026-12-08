@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&display=swap" rel="stylesheet">
 </head>
 
-<body class="project-page">
+<body class="project-page project-one-page">
 
 <!-- GLOBAL NAV (NO FADE) -->
 <header class="site-header sticky">
@@ -244,28 +244,60 @@
       members opportunities to develop their design judgment and technical proficiency.
     </p>
 <div class="grid-single">
-    <img src="../assets/images/Service-Express-Web-Header.png" alt="">
+    <img src="../assets/images/Service-Express-Web-Header.png" alt="Service Express Visual System">
 </div>
 </div>
 </section>
 
-<!--Single Image-->
-<section class="image-section" id="collaboration">
+<!--Story Panel-->
+  <section class="project-story" aria-label="Project process" id="collaboration">
   <div class="section-inner">
   <p class="story-eyebrow section-eyebrow">Collaboration</p>
   <h2>Developing creative consistency through collaboration</h2>
-    <p>
-      Maintaining brand consistency requires more than documented standards. It depends on people understanding how to apply them in their day-to-day work.
-      <br>Toward the end of my internship, I helped onboard and train three incoming marketing interns, introducing them to the company's brand guidelines, design resources, and creative expectations. I demonstrated how to apply brand assets, typography, color specifications, and layout principles across different deliverables, while providing ongoing feedback to help them develop confidence and consistency in their work.
-      <br>I also collaborated with cross-functional stakeholders on projects that required balancing brand identity with different audiences and business needs. For a U.K. customer celebration event, I met with key stakeholders and partnered with the lead designer to develop a visual direction that brought together the Service Express brand and the event venue's identity across physical event materials.
-      <br>Additionally, I worked with the U.K. product ownership team to support the launch of a new cloud integration product, collaborating with demand generation and marketing stakeholders to develop cohesive advertising, website, and social media creative aligned with the product's audience and launch objectives.
-    </p>
-  <div class="project-gallery-fluid">
-    <img src="../assets/images/Converged vs hyperconverged-social.png" alt="Converged vs hyperconverged social media graphics">
-    <img src="../assets/images/Case Study - Recovery Point1.png" alt="Case study social media graphic">
-  </div>
-</div>
-</section>
+      <div class="story-tabs" role="tablist" aria-label="Project process">
+        <button class="story-tab" id="story-tab-research" type="button" role="tab" aria-selected="true" aria-controls="story-panel-research" tabindex="0">Standards</button>
+        <button class="story-tab" id="story-tab-design" type="button" role="tab" aria-selected="false" aria-controls="story-panel-design" tabindex="-1">U.K. Event</button>
+        <button class="story-tab" id="story-tab-media" type="button" role="tab" aria-selected="false" aria-controls="story-panel-media" tabindex="-1">New Products</button>
+      </div>
+
+      <div class="story-panel" id="story-panel-research" role="tabpanel" aria-labelledby="story-tab-research" tabindex="0">
+        <div class="story-copy">
+          <h2>Adhering to Brand Standards</h2>
+          <p>
+            Maintaining brand consistency requires more than documented standards. It depends on people understanding how to apply them in their day-to-day work.
+            <br>In addition to training new interns on brand standards and creative expectations, I also collaborated with cross-functional stakeholders on projects 
+            that required balancing brand identity with different audiences, business needs, and other companies brand identities. 
+          </p>
+        </div>
+        <img src="../assets/images/ma-moodboard-wip.png" alt="H&H Brand guidelines">
+      </div>
+
+      <div class="story-panel" id="story-panel-design" role="tabpanel" aria-labelledby="story-tab-design" tabindex="0" hidden>
+        <div class="story-copy">
+          <h2>U.K. Event</h2>
+          <p>
+            An example of combining our brand identity with another commpanies was for our largest U.K customer event with Holland & Holland. For this project,I met with key stakeholders and partnered with the lead designer to develop a 
+            visual direction that brought together the Service Express brand and Holland & Holland's identity across physical event materials.
+          </p>
+        </div>
+        <img src="../assets/images/ma-moodboard.png" alt="UK event moodboard">
+      </div>
+
+      <div class="story-panel" id="story-panel-media" role="tabpanel" aria-labelledby="story-tab-media" tabindex="0" hidden>
+        <div class="story-copy">
+          <h2>Brand Personality</h2>
+          <p>
+            Additionally, I worked with the U.K. product ownership team to support the launch of a new cloud integration product, collaborating with demand generation 
+            and marketing stakeholders to develop cohesive advertising, website, and social media creative aligned with the product's audience and launch objectives.
+          </p>
+        </div>
+        <video controls preload="metadata" playsinline aria-label="UK product advertisement">
+          <source src="../assets/images/cloud_ad.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+    </div>
+  </section>
 
 <section class="project-gallery-section bright-white-bg" id="outcome">
   <div class="section-inner">
