@@ -1578,6 +1578,7 @@ footer,
   position: absolute;
   top: 0;
   left: 0;
+  z-index: 1;
   width: var(--story-tab-underline-width, 0px);
   height: 2px;
   background: #000;

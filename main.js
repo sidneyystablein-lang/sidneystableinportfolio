@@ -223,7 +223,9 @@ document.querySelectorAll(".story-tabs[role='tablist']").forEach((tabList) => {
   }
 
   activateTab(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0]);
-  tabList.classList.add("is-ready");
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => tabList.classList.add("is-ready"));
+  });
   window.addEventListener("resize", updateTabUnderline);
   if (document.fonts) {
     document.fonts.ready.then(updateTabUnderline);
