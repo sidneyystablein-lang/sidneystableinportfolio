@@ -838,7 +838,7 @@ min-height: 100vh;
   border-radius: 6px;
 }
 
-body.project-six-page .grid-single img {
+.grid-single img.fit-image {
   object-fit: contain;
 }
 
