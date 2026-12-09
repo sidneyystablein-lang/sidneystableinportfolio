@@ -838,6 +838,10 @@ min-height: 100vh;
   border-radius: 6px;
 }
 
+body.project-six-page .grid-single img {
+  object-fit: contain;
+}
+
 .grid-1x3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
