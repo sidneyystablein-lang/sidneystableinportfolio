@@ -1009,6 +1009,15 @@ min-height: 100vh;
   height: auto;
 }
 
+.before-after-slider.compact-slider {
+  max-height: 380px;
+}
+
+.before-after-slider.compact-slider img {
+  height: 380px;
+  object-fit: contain;
+}
+
 /* TOP IMAGE */
 .after-image {
   position: absolute;
