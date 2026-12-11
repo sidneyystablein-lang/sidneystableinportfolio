@@ -1009,15 +1009,6 @@ min-height: 100vh;
   height: auto;
 }
 
-.before-after-slider.compact-slider {
-  max-height: 380px;
-}
-
-.before-after-slider.compact-slider img {
-  height: 380px;
-  object-fit: contain;
-}
-
 /* TOP IMAGE */
 .after-image {
   position: absolute;
@@ -1277,6 +1268,12 @@ min-height: 100vh;
 .slideshow-container.small .slide img {
   max-height: 380px;
   object-fit: cover;
+}
+
+.slideshow-container.small .mot-logo-video {
+  max-height: 380px;
+  width: 100%;
+  object-fit: contain;
 }
 
 .slideshow-container.small .slide-nav {
