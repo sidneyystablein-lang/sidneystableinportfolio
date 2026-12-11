@@ -786,6 +786,15 @@ min-height: 100vh;
   height: auto;
   object-fit: contain;
 }
+
+.project-gallery-fluid video,
+.project-inline-video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
 /*=====GRIDS=======*/
 
 .grid-2x2 {
@@ -840,6 +849,19 @@ min-height: 100vh;
 
 .grid-single img.fit-image {
   object-fit: contain;
+}
+
+.project-page #collaboration .collaboration-copy {
+  margin-bottom: 0;
+}
+
+.project-page #collaboration .collaboration-copy p {
+  margin-bottom: 0.75rem;
+}
+
+.project-page #collaboration .collaboration-media {
+  margin: 0 auto;
+  max-width: 900px;
 }
 
 .grid-1x3 {
